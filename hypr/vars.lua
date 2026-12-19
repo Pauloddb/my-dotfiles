@@ -17,7 +17,7 @@ M.cursorTheme = "Bibata-Modern-Ice"
 M.cursorSize = 24
 M.workspaces = 9
 
-M.accentColor = "#ec936f"
+M.accentColor = "#FFA282"
 M.backgroundColor = "#292d3e"
 
 -- Wallpaper
