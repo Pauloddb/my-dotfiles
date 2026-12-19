@@ -21,7 +21,7 @@ M.accentColor = "#ec936f"
 M.backgroundColor = "#292d3e"
 
 -- Wallpaper
-M.imageWallpaper = "/home/paulo/Pictures/wallpapers/static/wp4265395-hollow-knight-the-grimm-troupe-wallpapers.jpg"
+M.imageWallpaper = "/home/paulo/Pictures/wallpapers/static/denji.jpg"
 M.videoWallpaper = "/home/paulo/Pictures/wallpapers/animated/denji.mp4"
 
 local wallpaperType = "image"

@@ -47,7 +47,7 @@ export GOOGLE_CLOUD_PROJECT_ID=gemini-cli-482322
 
 # Aliases
 alias save="save_config"
-alias cls='clear'
+alias clr='clear'
 alias ls='lsd'
 alias rb='restart_bar'
 alias rd='restart_dock'
