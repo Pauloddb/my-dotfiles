@@ -1,5 +1,18 @@
+use std::path::PathBuf;
+
 use crabshell::prelude::*;
 
-pub fn cpu() -> impl Widget {
+use crate::{FG_COLOR, ICON_SIZE};
+
+pub fn cpu(stats: ReadSignal<SystemStats>) -> impl Widget {
     Row::new()
+        .gap(4)
+        .child(
+            Icon::new(PathBuf::from("assets/icons/cpu.svg"))
+                .size(ICON_SIZE)
+                .tint(Some(FG_COLOR)),
+        )
+        .child(Text::new(move || {
+            format!("{:.0}%", stats.get().cpu * 100.0)
+        }))
 }

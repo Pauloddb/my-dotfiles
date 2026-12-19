@@ -1,6 +1,6 @@
 use crabshell::prelude::*;
 
-use crate::FG_COLOR;
+use crate::{FG_COLOR, ICON_SIZE};
 
 pub fn volume(cx: &Cx) -> impl Widget {
     let sink = cx.audio().default_sink();
@@ -19,7 +19,7 @@ pub fn volume(cx: &Cx) -> impl Widget {
             .gap(4)
             .child(
                 Icon::new(move || IconSource::File(state.get().0.into()))
-                    .size(20)
+                    .size(ICON_SIZE)
                     .tint(Some(FG_COLOR)),
             )
             .children_keyed(

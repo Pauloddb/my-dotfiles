@@ -1,8 +1,13 @@
 use crabshell::prelude::*;
 
-use crate::widgets::{clock::clock, icon::icon, volume::volume, workspaces::workspaces};
+use crate::widgets::{
+    battery::battery, clock::clock, cpu::cpu, icon::icon, ram::ram, volume::volume,
+    workspaces::workspaces,
+};
 
 mod widgets;
+
+const WIDGETS_GAP: u32 = 12;
 
 const BAR_RADIUS: f32 = 16.0;
 const BAR_HEIGHT: u32 = 34;
@@ -15,10 +20,16 @@ const PAD_H: u32 = 12;
 const FG_COLOR: Color = Color::rgb(0xcd, 0xd6, 0xf4);
 const BG_COLOR: Color = Color::rgb(0x2F, 0x33, 0x44);
 
+const ICON_SIZE: u32 = 18;
+
+const FONT_FAMILY: &str = "Cascadia Code NF";
+const FONT_SIZE: f32 = 14.0;
+const FONT_WEIGHT: u16 = 700;
+
 const BAR_STYLE: Style = Style::new()
     .background(BG_COLOR)
     .color(FG_COLOR)
-    .font(Font::new("Cascadia Code NF", 13.0).weight(700))
+    .font(Font::new(FONT_FAMILY, FONT_SIZE).weight(FONT_WEIGHT))
     .border(2.0, Color::rgb(0xFF, 0xA2, 0x82))
     .radius(BAR_RADIUS);
 
@@ -46,7 +57,7 @@ fn bar(cx: &Cx, output: &Output) -> PanelWindow {
 
 fn start(cx: &Cx, output: &Output) -> impl Widget {
     Row::new()
-        .gap(4)
+        .gap(WIDGETS_GAP)
         .padding(PAD_V, PAD_H)
         .style(
             BAR_STYLE
@@ -60,6 +71,7 @@ fn start(cx: &Cx, output: &Output) -> impl Widget {
 
 fn center(cx: &Cx) -> impl Widget {
     Row::new()
+        .gap(WIDGETS_GAP)
         .padding(PAD_V, PAD_H)
         .justify(Justify::Center)
         .style(
@@ -72,8 +84,10 @@ fn center(cx: &Cx) -> impl Widget {
 }
 
 fn end(cx: &Cx) -> impl Widget {
+    let stats = cx.system_stats(Duration::from_secs(2));
+
     Row::new()
-        .gap(8)
+        .gap(WIDGETS_GAP)
         .padding(PAD_V, PAD_H)
         .justify(Justify::End)
         .style(
@@ -83,4 +97,7 @@ fn end(cx: &Cx) -> impl Widget {
                 .height(BAR_HEIGHT as f32),
         )
         .child(volume(cx))
+        .child(cpu(stats))
+        .child(ram(stats))
+        .child(battery(cx))
 }

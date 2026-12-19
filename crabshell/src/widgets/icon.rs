@@ -1,10 +1,9 @@
 use crabshell::prelude::*;
 
-const ICON_PATH: &str = "assets/icons/hyprland.svg";
+use crate::ICON_SIZE;
 
 pub fn icon() -> impl Widget {
-    Icon::new(std::path::Path::new(ICON_PATH))
-        .size(18)
+    Icon::new(std::path::Path::new("assets/icons/hyprland.svg"))
+        .size(ICON_SIZE)
         .tint(Some(Color::rgb(0x8F, 0xB7, 0xFF)))
-        .style(Style::new().width(24.0))
 }
