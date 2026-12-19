@@ -1,7 +1,7 @@
 use crabshell::prelude::*;
 
 use crate::widgets::{
-    battery::battery, clock::clock, cpu::cpu, icon::icon, ram::ram, volume::volume,
+    battery::battery, clock::clock, cpu::cpu, icon::icon, power::power, ram::ram, volume::volume,
     workspaces::workspaces,
 };
 
@@ -100,4 +100,5 @@ fn end(cx: &Cx) -> impl Widget {
         .child(cpu(stats))
         .child(ram(stats))
         .child(battery(cx))
+        .child(power(cx))
 }
