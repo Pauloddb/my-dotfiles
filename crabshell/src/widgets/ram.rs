@@ -2,13 +2,13 @@ use std::path::PathBuf;
 
 use crabshell::prelude::*;
 
-use crate::{FG_COLOR, ICON_SIZE};
+use crate::{FG_COLOR, ICON_SIZE, ICONS_DIR};
 
 pub fn ram(stats: ReadSignal<SystemStats>) -> impl Widget {
     Row::new()
         .gap(4)
         .child(
-            Icon::new(PathBuf::from("assets/icons/memory-stick.svg"))
+            Icon::new(PathBuf::from(ICONS_DIR).join("memory-stick.svg"))
                 .size(ICON_SIZE)
                 .tint(Some(FG_COLOR)),
         )

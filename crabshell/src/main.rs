@@ -7,6 +7,8 @@ use crate::widgets::{
 
 mod widgets;
 
+const ICONS_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/assets/icons");
+
 const WIDGETS_GAP: u32 = 12;
 
 const BAR_RADIUS: f32 = 16.0;
@@ -35,16 +37,21 @@ const BAR_STYLE: Style = Style::new()
 
 fn main() {
     crabshell::run(|cx| {
-        cx.per_output(bar);
+        let visible = cx.signal(true);
+
+        cx.ipc_toggle("bar", visible);
+
+        cx.per_output(move |cx, output| bar(cx, output, visible));
     });
 }
 
-fn bar(cx: &Cx, output: &Output) -> PanelWindow {
+fn bar(cx: &Cx, output: &Output, visible: Signal<bool>) -> PanelWindow {
     PanelWindow::new(output)
         .anchors(Edge::Top | Edge::Left | Edge::Right)
         .height(BAR_HEIGHT)
         .exclusive_zone(BAR_ZONE)
         .margins(Margins::all(BAR_MARGIN))
+        .visible(move || visible.get())
         .child(
             Grid::new()
                 .columns(3)

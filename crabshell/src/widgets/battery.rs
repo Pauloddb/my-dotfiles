@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 use crabshell::prelude::*;
 
-use crate::{FG_COLOR, ICON_SIZE};
+use crate::{FG_COLOR, ICON_SIZE, ICONS_DIR};
 
 pub fn battery(cx: &Cx) -> impl Widget {
     let battery = cx.upower().display_device();
@@ -17,12 +17,12 @@ pub fn battery(cx: &Cx) -> impl Widget {
             };
 
             (
-                IconSource::File(PathBuf::from(format!("assets/icons/{icon}"))),
+                IconSource::File(PathBuf::from(ICONS_DIR).join(format!("{icon}"))),
                 format!("{:.0}%", p.percent),
             )
         }
         _ => (
-            IconSource::File(PathBuf::from("assets/icons/battery-exclamation-point.svg")),
+            IconSource::File(PathBuf::from(ICONS_DIR).join("battery-exclamation-point.svg")),
             String::new(),
         ),
     });

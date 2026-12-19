@@ -1,24 +1,23 @@
+use std::path::PathBuf;
+
 use crabshell::prelude::*;
 
-use crate::{FG_COLOR, ICON_SIZE};
+use crate::{FG_COLOR, ICON_SIZE, ICONS_DIR};
 
 pub fn volume(cx: &Cx) -> impl Widget {
     let sink = cx.audio().default_sink();
 
     let state = cx.memo(move || match sink.get() {
-        Some(s) if s.muted => ("assets/icons/volume-x.svg", String::new()),
-        Some(s) => (
-            "assets/icons/volume-2.svg",
-            format!("{}%", s.volume_percent),
-        ),
-        None => ("assets/icons/volume-off.svg", String::new()),
+        Some(s) if s.muted => ("volume-x.svg", String::new()),
+        Some(s) => ("volume-2.svg", format!("{}%", s.volume_percent)),
+        None => ("volume-off.svg", String::new()),
     });
 
     Button::new(
         Row::new()
             .gap(4)
             .child(
-                Icon::new(move || IconSource::File(state.get().0.into()))
+                Icon::new(move || IconSource::File(PathBuf::from(ICONS_DIR).join(state.get().0)))
                     .size(ICON_SIZE)
                     .tint(Some(FG_COLOR)),
             )
