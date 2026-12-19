@@ -7,7 +7,7 @@ M.terminal = "kitty"
 M.fileManager = "dolphin"
 M.browser = "zen-browser"
 M.menu = "rofi -show drun"
-M.bar = "qs -c ~/code/quickshell/bar/"
+M.bar = "crabshell run" --"qs -c ~/code/quickshell/bar/"
 M.toggleBar = "pgrep -x qs >/dev/null && pkill qs || " .. M.bar .. " >/dev/null 2>&1 &"
 
 M.monitor = "eDP-1"
